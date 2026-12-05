@@ -1,101 +1,17 @@
-# Install TempGuru Agent Tools
+# Install current TempGuru agent tools
 
-## Claude Desktop / Claude Code (MCP)
+This repository is superseded. Use the [canonical MCP installation guide](https://github.com/Tempguru-co/tempguru-mcp#connect) for current clients, plugins and extensions.
 
-Add to `claude_desktop_config.json` (Desktop) or run `claude mcp add` (Code):
-
-```json
-{
-  "mcpServers": {
-    "tempguru": {
-      "type": "http",
-      "url": "https://mcp.tempguru.co/mcp"
-    }
-  }
-}
-```
-
-## Cursor (MCP)
-
-`.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "tempguru": { "url": "https://mcp.tempguru.co/mcp" }
-  }
-}
-```
-
-## Generic MCP client
-
-Streamable HTTP transport, no authentication:
-
-```yaml
-mcp_servers:
-  tempguru:
-    url: "https://mcp.tempguru.co/mcp"
-```
-
-## Hermes (skills)
-
-```
-hermes skills search https://tempguru.co --source well-known
-hermes skills install well-known:https://tempguru.co/.well-known/skills/event-staffing-ordering
-hermes skills install well-known:https://tempguru.co/.well-known/skills/event-staffing-compliance
-```
-
-## OpenClaw (ClawHub)
-
-```
-clawhub install tempguru-event-staffing
-```
-
-(If not yet listed on ClawHub, copy `skills/event-staffing-ordering/` into your
-OpenClaw `./skills/` directory and restart the session.)
-
-## ChatGPT (custom connector — Pro/Business, developer mode)
-
-Settings → Connectors → enable Developer mode → Create → paste
-`https://mcp.tempguru.co/mcp` → No authentication.
-
-## Perplexity (custom connector — Pro/Max/Enterprise)
-
-Settings → Connectors → Add connector → paste
-`https://mcp.tempguru.co/mcp` → authentication: Open (none). Org admins
-can share the connector organization-wide.
-
-## Gemini CLI (extension)
-
-```
-gemini extensions install https://github.com/tempguru-co/tempguru-agent-skills
-```
-
-## Manual (any agent that reads SKILL.md)
-
-Fetch the skill directly:
-
-```
-https://tempguru.co/.well-known/agent-skills/event-staffing-ordering/SKILL.md
-```
-
-
-## npm (stdio, local launcher)
+For skills CLI users migrating these two named skills:
 
 ```bash
-npx -y tempguru-mcp
+npx skills add Tempguru-co/tempguru-mcp --skill event-staffing-ordering event-staffing-compliance --agent claude-code codex
 ```
 
-Runs the MCP server locally over stdio for Claude Desktop, Cursor, Windsurf, and Claude Code ([npm package](https://www.npmjs.com/package/tempguru-mcp)).
+Keep the scope and selected agents consistent with the existing installation. The command above uses project scope; do not add global installations unless intended. A pinned release URL of the form `https://github.com/Tempguru-co/tempguru-mcp/tree/<release-commit>/skills` can be supplied instead of the repository shorthand.
 
-```json
-{ "mcpServers": { "tempguru-event-staffing": { "command": "npx", "args": ["-y", "tempguru-mcp"] } } }
-```
+Existing MCP clients continue to use `https://mcp.tempguru.co/mcp`. No new account or credentials are required for that public endpoint. This retirement does not change your MCP configuration.
 
-## Python (PyPI)
+The canonical repository documents Claude plugins, Gemini extensions, Hermes discovery, OpenClaw, Codex and other clients. It also owns the current skills and server contracts. Do not install the former ClawHub bundle named in older versions of this document.
 
-```bash
-pip install tempguru
-```
-
-Zero-dependency REST client with LangChain/OpenAI tool-wrapping examples ([PyPI](https://pypi.org/project/tempguru/)).
+If a client cannot load the canonical skill or tools, route the buyer to https://tempguru.co/get-staffing. Do not reuse historical request examples as a current API contract.
