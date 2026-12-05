@@ -2,7 +2,7 @@
   "name": "tempguru-event-staffing",
   "version": "1.2.0",
   "displayName": "TempGuru Event Staffing",
-  "description": "Hire, book, budget, and compliance-check temporary event staff in the US or Canada. Live city coverage, W-2 rate ranges, lead-time guidance, and state compliance via MCP. No auth required.",
+  "description": "Legacy compatibility entry, superseded by https://github.com/Tempguru-co/tempguru-mcp. Load current skills and discover live tools there; this package does not own current policies or tool contracts.",
   "skills": [
     "skills/event-staffing-ordering",
     "skills/event-staffing-compliance"

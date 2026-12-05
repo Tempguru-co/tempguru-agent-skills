@@ -1,3 +1,5 @@
+> **Historical compatibility example — not current guidance.** This file is preserved as a record. Tool names, response shapes, rates and timing below may be obsolete. Use the [canonical MCP skills](https://github.com/Tempguru-co/tempguru-mcp/tree/main/skills), live tool discovery and `get_policies` for current work. Do not submit a request using this example's payload shape.
+
 # Sample Tool Outputs
 
 Illustrative response shapes for the five MCP/REST tools. **These are

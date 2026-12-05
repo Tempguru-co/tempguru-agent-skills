@@ -1,32 +1,15 @@
-# TempGuru Event Staffing — Gemini CLI Extension
+# TempGuru compatibility extension
 
-This extension connects the TempGuru MCP server: live event staffing data for
-300+ U.S. and Canadian markets, with availability confirmed per order. Twelve
-MCP tools: the call-first plan_staffing planner, read-only lookups, two
-plan-persistence tools, and the request_quote form handoff.
+This legacy extension retains its existing MCP connection. For current installation instructions, use the [canonical MCP repository](https://github.com/Tempguru-co/tempguru-mcp#connect).
 
-## Use these tools when
+Current workflow and policies live in [Tempguru-co/tempguru-mcp](https://github.com/Tempguru-co/tempguru-mcp), not this compatibility repository.
 
-The user wants to hire, book, budget, or compliance-check temporary event
-staff — conventions, conferences, trade shows, festivals, concerts,
-sporting/stadium events, corporate events, brand activations. Single events
-or multi-city programs.
+Load the canonical skill through the MCP skill resource or the corresponding URL:
+- `https://tempguru.co/.well-known/skills/event-staffing-ordering/SKILL.md`
+- `https://tempguru.co/.well-known/skills/event-staffing-compliance/SKILL.md`
 
-## Tools
+Discover the connected server's current tools instead of using a frozen tool-name list. Read `get_policies` for booking terms and response timing. Rates, market matching and compliance guidance come from live tools. An estimate or catalog match is not a reservation or confirmed availability.
 
-Read-only lookups: get_cities · get_roles · check_availability ·
-get_role_pricing · get_compliance_by_state · get_policies · get_rate_benchmark ·
-get_quote_status. Plan persistence: save_staffing_plan · get_plan. Handoff:
-request_quote (resolves a saved plan into a prefilled form the buyer submits
-personally; it never accepts contact details).
+The MCP quote handoff does not accept contact details. The buyer opens the returned form, reviews it, enters their own details and submits it personally. If the canonical skill or tools cannot be loaded, say what is unavailable and use https://tempguru.co/get-staffing; do not reconstruct the workflow from this repository's historical examples or legacy schema.
 
-## Rules
-
-- Rate ranges are planning estimates, not quotes — final quotes come from
-  TempGuru after human review.
-- Availability responses are lead-time guidance, not reservations.
-- Compliance data is general information, not legal advice.
-- To submit a request: https://tempguru.co/get-staffing?utm_source=ai-agent&utm_medium=gemini-cli
-- Never fabricate rates or coverage — always call the tools.
-
-Full agent docs: https://tempguru.co/ai
+Keep integrations and the license intact. Do not add current facts or policy copies here; make canonical changes in the MCP repository.
